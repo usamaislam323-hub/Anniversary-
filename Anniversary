@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Ayesha Islam ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at top, #1a001f, #000);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+  color: white;
+}
+
+/* Luxury Glow */
+.glow {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(255,0,128,0.4), transparent 70%);
+  filter: blur(120px);
+  z-index: 0;
+}
+
+/* Envelope */
+.envelope {
+  position: relative;
+  width: 340px;
+  height: 230px;
+  background: linear-gradient(145deg, #b30059, #ff0066);
+  border-radius: 15px;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: 1s;
+  box-shadow: 0 25px 50px rgba(255,0,100,0.5);
+  z-index: 2;
+}
+
+/* Flap */
+.flap {
+  position: absolute;
+  width: 100%;
+  height: 115px;
+  background: linear-gradient(145deg, #ff3385, #cc0052);
+  top: 0;
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  transform-origin: top;
+  transition: 1s;
+}
+
+/* Letter */
+.letter {
+  position: absolute;
+  width: 300px;
+  height: 190px;
+  background: rgba(255,255,255,0.95);
+  top: 20px;
+  left: 20px;
+  border-radius: 15px;
+  text-align: center;
+  padding: 30px;
+  transform: translateY(120px);
+  opacity: 0;
+  transition: 1s;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+  color: #b30059;
+  font-size: 20px;
+}
+
+/* Open animation */
+.envelope.open .flap {
+  transform: rotateX(-180deg);
+}
+
+.envelope.open .letter {
+  transform: translateY(-130px);
+  opacity: 1;
+}
+
+/* Rose Petals */
+.petal {
+  position: absolute;
+  top: -50px;
+  font-size: 20px;
+  animation: fall linear forwards;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Luxury Title */
+.title {
+  position: absolute;
+  top: 40px;
+  font-size: 28px;
+  letter-spacing: 2px;
+  text-align: center;
+  background: linear-gradient(to right, #ff66a3, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  z-index: 2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="glow"></div>
+
+<div class="title">Forever Yours, Ayesha Islam 💖</div>
+
+<div class="envelope" onclick="openEnvelope(this)">
+  <div class="flap"></div>
+  <div class="letter">
+    💎 Happy Anniversary 💎<br><br>
+    <strong>Ayesha Islam</strong><br><br>
+    You are my today, tomorrow, and forever ❤️<br><br>
+    – With All My Love
+  </div>
+</div>
+
+<!-- Romantic Music -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openEnvelope(el) {
+  el.classList.toggle("open");
+  document.getElementById("bgMusic").play();
+
+  // Rose petals falling
+  for (let i = 0; i < 30; i++) {
+    let petal = document.createElement("div");
+    petal.className = "petal";
+    petal.innerHTML = "🌹";
+    petal.style.left = Math.random() * window.innerWidth + "px";
+    petal.style.animationDuration = (5 + Math.random() * 5) + "s";
+    document.body.appendChild(petal);
+
+    setTimeout(() => {
+      petal.remove();
+    }, 10000);
+  }
+}
+</script>
+
+</body>
+</html>
